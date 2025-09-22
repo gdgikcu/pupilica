@@ -1,0 +1,207 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Sağlık Uygulaması Tasarım Sistemi
+Modern, yumuşak, duotone yeşil-mercan vurgu
+Mobil-öncelikli, WCAG AA kontrast
+*/
+
+@layer base {
+  :root {
+    /* Ana arka planlar - Açık tema (#F7F9FB) */
+    --background: 217 17% 98%;
+    --foreground: 215 27% 17%;
+
+    /* Kartlar - hafif gölgeli, yumuşak */
+    --card: 0 0% 100%;
+    --card-foreground: 215 27% 17%;
+
+    /* Popover ve modal'lar */
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 27% 17%;
+
+    /* Ana marka rengi - Sağlık yeşili */
+    --primary: 142 71% 45%;
+    --primary-foreground: 0 0% 100%;
+
+    /* İkincil - Açık gri tonu */
+    --secondary: 217 12% 96%;
+    --secondary-foreground: 215 27% 17%;
+
+    /* Muted - içerik için */
+    --muted: 217 12% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    /* Vurgu rengi - Mercan tonu */
+    --accent: 11 93% 72%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Uyarı ve hata */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Çerçeveler ve girişler */
+    --border: 217 12% 90%;
+    --input: 217 12% 96%;
+    --ring: 142 71% 45%;
+
+    /* Modern border radius */
+    --radius: 1rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Ana arka planlar - Koyu tema (#0B0F14) */
+    --background: 217 39% 7%;
+    --foreground: 217 17% 95%;
+
+    /* Kartlar - koyu tema üzerinde hafif */
+    --card: 217 33% 11%;
+    --card-foreground: 217 17% 95%;
+
+    /* Popover ve modal'lar */
+    --popover: 217 33% 11%;
+    --popover-foreground: 217 17% 95%;
+
+    /* Ana marka rengi - Yeşil koyu temada */
+    --primary: 142 71% 50%;
+    --primary-foreground: 217 39% 7%;
+
+    /* İkincil - koyu gri ton */
+    --secondary: 217 27% 15%;
+    --secondary-foreground: 217 17% 95%;
+
+    /* Muted - koyu tema içerik */
+    --muted: 217 27% 15%;
+    --muted-foreground: 217 12% 65%;
+
+    /* Vurgu rengi - Mercan koyu tema */
+    --accent: 11 93% 65%;
+    --accent-foreground: 217 39% 7%;
+
+    /* Uyarı ve hata koyu tema */
+    --destructive: 0 74% 50%;
+    --destructive-foreground: 217 17% 95%;
+
+    /* Çerçeveler koyu tema */
+    --border: 217 27% 18%;
+    --input: 217 27% 15%;
+    --ring: 142 71% 50%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+/* Özel sağlık uygulaması CSS değişkenleri */
+:root {
+  /* Gradient'lar - yeşil-mercan duotone */
+  --gradient-health: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
+  --gradient-soft: linear-gradient(180deg, hsl(var(--card)), hsl(var(--muted)));
+  
+  /* Gölgeler - modern, yumuşak */
+  --shadow-card: 0 2px 8px -2px hsl(var(--foreground) / 0.1);
+  --shadow-elevated: 0 4px 16px -4px hsl(var(--foreground) / 0.15);
+  
+  /* Animasyonlar - 150-200ms ease-out */
+  --transition-micro: all 150ms ease-out;
+  --transition-smooth: all 200ms ease-out;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    /* Safe area paddings için mobil */
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  
+  /* Sağlık uygulaması tipografi */
+  .text-health-xl {
+    @apply text-xl font-semibold leading-7;
+  }
+  
+  .text-health-lg {
+    @apply text-lg font-medium leading-6;
+  }
+  
+  .text-health-base {
+    @apply text-base font-medium leading-6;
+  }
+  
+  .text-health-sm {
+    @apply text-sm font-normal leading-5;
+  }
+
+  /* Modern kart stilleri */
+  .card-modern {
+    @apply rounded-2xl bg-card border border-border shadow-[0_2px_8px_-2px_hsl(var(--foreground)/0.1)];
+  }
+  
+  .card-elevated {
+    @apply rounded-2xl bg-card border border-border shadow-[0_4px_16px_-4px_hsl(var(--foreground)/0.15)];
+  }
+
+  /* Gradient arkaplanlar */
+  .gradient-health {
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
+  }
+  
+  .gradient-soft {
+    background: linear-gradient(180deg, hsl(var(--card)), hsl(var(--muted)));
+  }
+}
+
+/* Scrollbar gizleme - mobil kaydırma için */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Line clamp utilities */
+.line-clamp-1 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+}
+
+.line-clamp-2 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+/* Safe area utilities */
+.safe-area-pb {
+  padding-bottom: env(safe-area-inset-bottom);
+}
